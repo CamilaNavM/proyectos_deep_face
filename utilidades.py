@@ -47,7 +47,7 @@ def tecla_salir(tecla):
 
 def escribir(frame, texto, x, y, color=BLANCO, escala=0.6):
     cv2.putText(frame, texto, (x, y), cv2.FONT_HERSHEY_SIMPLEX, escala, NEGRO, 4)
-    cv2.putText(frame, texto, (x, y), cv2.FONT_HERSHEY_COMPLEX, escala, color, 2)
+    cv2.putText(frame, texto, (x, y), cv2.FONT_HERSHEY_SIMPLEX, escala, color, 2)
 
 def dibujar_rostro(frame, x, y, w, h, etiqueta, color):
     cv2.rectangle(frame, (x, y), (x + w, y + h), color, 2)
@@ -60,14 +60,14 @@ def preparar_modelos(edad=False):
     DeepFace.build_model(MODELO)
     if edad:
         print("Cargando modelo")
-        DeepFace.build_model_model("Age", task="facial_attribute")
+        DeepFace.build_model("Age", task="facial_attribute")
 
 def detectar_rostros(imagen, anti_spoofing=False):
     try:
         return DeepFace.extract_faces(
             img_path=imagen,
             detector_backend=DETECTOR,
-            anti_spoofing=anti_spoofing=,
+            anti_spoofing=anti_spoofing,
         )
     except ValueError:
         return[]
@@ -88,7 +88,7 @@ def reconocer_personas(frame):
             db_path=CARPETA_ROSTROS,
             model_name=MODELO,
             detector_backend=DETECTOR,
-            silent=TRUE,
+            silent=True,
             return_type="dict",
         )
     except ValueError:

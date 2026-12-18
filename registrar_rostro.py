@@ -19,7 +19,7 @@ def main():
 
     print("Mire a la camara y presione ESPACIO para tomar la foto.")
     print("Presiona ESQ o Q para salir.")
-    camara = u.leer_frame(camara)
+    camara = u.abrir_camara(camara)
     tomadas = 0
 
     while tomadas < FOTOS:
@@ -29,7 +29,7 @@ def main():
             break
 
         vista = frame.copy()
-        u.escribir(vista, f"{nombre}: {tomadas}/{fotos} fotos", 10, 30)
+        u.escribir(vista, f"{nombre}: {tomadas}/{FOTOS} fotos", 10, 30)
         u.escribir(vista, "Espacio = foto | ESC = salir", 10, 60, escala=0.5)
         cv2.imshow(VENTANA, vista)
 
@@ -46,11 +46,11 @@ def main():
 
         u.cerrar_camara(camara)
 
-        if len(os.listdir(carpeta)) == 0:
+    if len(os.listdir(carpeta)) == 0:
             os.rmdir(carpeta)
             print("No se guardo ninguna foto")
-        else:
+    else:
             print(f"Listo: {nombre} quedo registrado(a) en {carpeta}")
 
-        if __name__ == "__main__":
+    if __name__ == "__main__":
             main()

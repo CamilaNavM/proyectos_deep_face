@@ -61,7 +61,7 @@ def main():
     ruta = os.path.join(CARPETA_ASISTENCIA, f"asistencia_{fecha}.csv")
     presentes = cargar_asistencia(ruta)
     conteo = {} #Cuantos registros hay
-    personas = {} #Cuantas personas reconocidas hubo en el ultimo analisis
+    personas = [] #Cuantas personas reconocidas hubo en el ultimo analisis
     ultimo_analisis = 0
 
     camara = u.abrir_camara()
@@ -73,7 +73,7 @@ def main():
             print("Non se pudo encontrar su camara")
             break
 
-        if time.time() - ultimo_analisis >= INTERVALO:
+        if time.time() - ultimo_analisis >= INTERVALO_RECONOCIMIENTO:
             ultimo_analisis = time.time()
             personas = u.reconocer_personas(frame)
 
