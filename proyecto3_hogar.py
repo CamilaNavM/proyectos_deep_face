@@ -94,7 +94,7 @@ def main():
                     clave = f"visitante_{modo}"
                 if clave not in ya_avisados:
                     ya_avisados.add(clave)
-                    print(f"[HPGAR] Detectado: {etiqueta}")
+                    print(f"[HOGAR] Detectado: {etiqueta}")
 
                 personas.append({"region": region, "modo" : modo,
                                  "etiqueta": etiqueta, "conocido": nombre is not None})
