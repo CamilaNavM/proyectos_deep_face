@@ -19,7 +19,7 @@ def main():
 
     print("Mire a la camara y presione ESPACIO para tomar la foto.")
     print("Presiona ESQ o Q para salir.")
-    camara = u.abrir_camara(camara)
+    camara = u.abrir_camara()
     tomadas = 0
 
     while tomadas < FOTOS:
@@ -44,13 +44,13 @@ def main():
             cv2.imwrite(os.path.join(carpeta, f"{nombre}_{tomadas}.jpg"), frame)
             print(f"Foto {tomadas}/{FOTOS} guardada.")
 
-        u.cerrar_camara(camara)
+    u.cerrar_camara(camara)
 
     if len(os.listdir(carpeta)) == 0:
-            os.rmdir(carpeta)
-            print("No se guardo ninguna foto")
+        os.rmdir(carpeta)
+        print("No se guardo ninguna foto")
     else:
-            print(f"Listo: {nombre} quedo registrado(a) en {carpeta}")
+        print(f"Listo: {nombre} quedo registrado(a) en {carpeta}")
 
-    if __name__ == "__main__":
-            main()
+if __name__ == "__main__":
+    main()

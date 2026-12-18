@@ -41,10 +41,10 @@ def mostrar_resumen(registradas, presentes, fecha):
         else:
             print(f"[FALTA] {nombre:<20} no asistio")
             faltantes += 1
-        if faltantes == 0:
-            print("\n Asistencia completa")
-        else:
-            print(f"\n Faltaron {faltantes} persona(s)")
+    if faltantes == 0:
+        print("\n Asistencia completa")
+    else:
+        print(f"\n Faltaron {faltantes} persona(s)")
 
 def main():
     print("=== Asistencia con reconocimiento facial ===")
@@ -88,24 +88,24 @@ def main():
                     presentes[nombre] = hora
                     print(f"[ASISTENCIA] {nombre} registrado(a) a las {hora}")
 
-            for persona in personas:
-                if persona["nombre"] in presentes:
-                    etiqueta, color = f"{persona['nombre']} - Presente", u.VERDE
-                else:
-                    etiqueta, color = f"{persona['nombre']} - verificando...", u.AMARILLO
-                u.dibujar_rostro(frame, persona["x"], persona["y"], persona["w"], persona["h"], 
-                                 etiqueta, color)
-                total = len([n for n in registradas if n in presentes])
-                u.escribir(frame, f"Asistencia {fecha} | Presentes: {total}/{len(registradas)}", 10, 30)
-                cv2.imshow(VENTANA, frame)
+        for persona in personas:
+            if persona["nombre"] in presentes:
+                etiqueta, color = f"{persona['nombre']} - Presente", u.VERDE
+            else:
+                etiqueta, color = f"{persona['nombre']} - verificando...", u.AMARILLO
+            u.dibujar_rostro(frame, persona["x"], persona["y"], persona["w"], persona["h"], 
+                             etiqueta, color)
+        total = len([n for n in registradas if n in presentes])
+        u.escribir(frame, f"Asistencia {fecha} | Presentes: {total}/{len(registradas)}", 10, 30)
+        cv2.imshow(VENTANA, frame)
 
-                if u.tecla_salir(cv2.waitKey(1) & 0xFF):
-                    break
+        if u.tecla_salir(cv2.waitKey(1) & 0xFF):
+            break
 
-            u.cerrar_camara(camara)
-            mostrar_resumen(registradas, presentes, fecha)
-            if os.path.exists(ruta):
-                print(f"Registro guardado en: {ruta}")
+    u.cerrar_camara(camara)
+    mostrar_resumen(registradas, presentes, fecha)
+    if os.path.exists(ruta):
+        print(f"Registro guardado en: {ruta}")
 
-        if __name__ == "__main__":
-            main()
+if __name__ == "__main__":
+    main()
