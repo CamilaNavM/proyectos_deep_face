@@ -39,7 +39,7 @@ def buscar_nombre(region, conocidos):
         dentro_y = persona["y"] <= centro_y <= persona["y"] + persona["h"]
         if dentro_x and dentro_y:
             return persona["nombre"]
-        return None
+    return None
 
 def decidir_modo(nombre, edad, preferencias):
     if nombre in preferencias:
